@@ -1,4 +1,4 @@
-const SHELL='daneshbarg-shell-v60',ENGINE='daneshbarg-engine-0.12.10';const root=new URL('./',self.registration.scope);const shellURL=new URL('index.html',root).href;
+const SHELL='daneshbarg-shell-v61',ENGINE='daneshbarg-engine-0.12.10';const root=new URL('./',self.registration.scope);const shellURL=new URL('index.html',root).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(SHELL);await cache.addAll([shellURL,new URL('mathjax-3.2.2.js',root).href,new URL('manifest.webmanifest',root).href,new URL('icon-192.png',root).href,new URL('icon-512.png',root).href].map(url=>new Request(url,{cache:'reload'})));})()));
 // No forced activation on an open teaching session.
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('daneshbarg-shell-')&&key!==SHELL)await caches.delete(key);await self.clients.claim()})()));
