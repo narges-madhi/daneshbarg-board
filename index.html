@@ -2084,6 +2084,11 @@ function geo6(o){panel28('geo6',defs.geo6[1]);let [l,s]=select45('شکل',[['seg
 custom54.geo6=(c,o,w,h)=>{let y=h*.56,r=Math.min(w,h)*.07,ink=o.color||'#273e66';c.fillStyle=c.strokeStyle=ink;c.lineWidth=Math.max(1,r*.48);c.lineCap='round';function point(x,y,n){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();lab54(c,n,x,y-r*3.1,r*3.4,ink)}function arrow(x,k){c.beginPath();c.moveTo(x+k*r*2,y-r*1.6);c.lineTo(x,y);c.lineTo(x+k*r*2,y+r*1.6);c.stroke()}
 if(o.shape6==='dot')return point(w/2,y,o.a6);if(o.shape6==='arc'){r*=.38;let t=o.angle6*Math.PI/180,R=Math.min(w,h)*.34;c.beginPath();c.arc(w/2,h/2,R,-t,0);c.stroke();point(w/2+R,h/2,o.a6);if(o.angle6!==360)point(w/2+R*Math.cos(t),h/2-R*Math.sin(t),o.b6);return}
 let x1=w*.09,x2=w*.91;c.beginPath();c.moveTo(x1,y);c.lineTo(x2,y);c.stroke();if(o.shape6==='line')arrow(x1,1);else point(x1,y,o.a6);if(o.shape6==='segment')point(x2,y,o.b6);else arrow(x2,-1)};
+const putOld6=place28;
+place28=function(o,edit){if(edit||!['math6','geo6'].includes(o.type))return putOld6(o,edit);
+let k=view.s*camera.z,W=o.w*k,H=o.h*k,boxes=all6().filter(q=>!q.bookImage29).map(objBounds);
+for(let f of [.43,.64,.26,.81,.14,.53,.9,.35,.72]){let y=view.h*f;if(y-H/2<8||y+H/2>view.h-8)continue;for(let x of [view.w/2,15+W/2,view.w-15-W/2]){let p=world({x:x-W/2,y:y-H/2}),gap=10/k;if(boxes.some(b=>p.x+o.w+gap>b.x&&p.x<b.x+b.w+gap&&p.y+o.h+gap>b.y&&p.y<b.y+b.h+gap))continue;checkpoint();addObject({...o,...p});choose('select');selected=o.id;change();return}}
+putOld6(o,edit)};
 refreshOptions();request();
 })();
 
